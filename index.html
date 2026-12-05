@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>FV Imposition Studio</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { font-family: Tahoma, Arial, sans-serif; font-size: 12px; background: #262a30; color: #e6e9ee; overflow: hidden; }
+  header { position: absolute; top: 0; left: 0; right: 0; height: 34px; padding: 7px 12px; background: #1b1e23; border-bottom: 2px solid #2f6db3; }
+  header h1 { display: inline; font-size: 15px; color: #8cc0f2; }
+  header small { margin-right: 10px; color: #8a93a0; font-size: 10px; }
+  #app { position: absolute; top: 34px; bottom: 0; left: 0; right: 0; }
+  #pv { position: absolute; top: 0; bottom: 0; right: 0; left: 420px; background: #2f343b; padding: 8px; overflow: auto; }
+  #ctl { position: absolute; top: 0; bottom: 0; left: 0; width: 420px; background: #262a30; border-right: 1px solid #14161a; }
+  #tabs { overflow: hidden; background: #22262c; border-bottom: 1px solid #14161a; height: 34px; }
+  .tab { float: right; padding: 9px 12px; cursor: pointer; color: #9aa3af; border-bottom: 3px solid transparent; font-weight: bold; }
+  .tab.on { color: #fff; border-bottom-color: #e0a84f; background: #30353d; }
+  #scroll { position: absolute; top: 34px; bottom: 150px; left: 0; right: 0; overflow-y: auto; padding: 8px 10px; }
+  #foot { position: absolute; bottom: 0; left: 0; right: 0; height: 150px; background: #181a1e; border-top: 1px solid #3a414b; padding: 6px 10px; overflow-y: auto; }
+  .pane { display: none; } .pane.on { display: block; }
+  .sub { color: #e0a84f; font-weight: bold; margin: 10px 0 4px; border-bottom: 1px solid #3a414b; padding-bottom: 2px; }
+  .row { margin: 4px 0; overflow: hidden; }
+  .row label { display: inline-block; width: 150px; color: #aab2bd; vertical-align: middle; }
+  .row input[type=text], .row input[type=number], .row select { width: 120px; background: #1b1e23; color: #e6e9ee; border: 1px solid #3b424c; border-radius: 3px; padding: 3px 5px; font-family: inherit; direction: ltr; text-align: left; }
+  .row input.wide, .row select { width: 215px; } .row input[type=number] { width: 120px; }
+  .row .note { color: #8a93a0; font-size: 10px; display: block; margin-top: 2px; }
+  button { background: #2f6db3; color: #fff; border: 0; border-radius: 4px; padding: 6px 12px; font-family: inherit; font-size: 12px; cursor: pointer; margin: 2px; }
+  button:hover { background: #3d7fc9; } button.ghost { background: #48505b; } button.ghost:hover { background: #59626f; }
+  canvas#cv { background: #fff; display: block; border-radius: 4px; box-shadow: 0 1px 6px rgba(0,0,0,.5); }
+  #pvbar { margin-bottom: 6px; color: #cfd6df; }
+  #pvbar button { padding: 4px 10px; }
+  #sum { white-space: pre-wrap; color: #cfd6df; line-height: 1.5; }
+  .warn { color: #ffb36b; } .okc { color: #8fd18f; } .bad { color: #ff7b7b; }
+  #status { margin-top: 4px; color: #9aa3af; word-break: break-all; }
+</style>
+</head>
+<body>
+<header><h1>FV Imposition Studio</h1><small>مونتاج / توضيب ملازم v1.0</small></header>
+<div id="app">
+  <div id="pv">
+    <div id="pvbar"></div>
+    <canvas id="cv" width="800" height="1000"></canvas>
+  </div>
+  <div id="ctl">
+    <div id="tabs"></div>
+    <div id="scroll">
+      <div class="pane" id="p-job"></div>
+      <div class="pane" id="p-sheet"></div>
+      <div class="pane" id="p-sig"></div>
+      <div class="pane" id="p-marks"></div>
+    </div>
+    <div id="foot">
+      <div>
+        <button id="b-build">ابني في Illustrator</button>
+        <button id="b-pdf" class="ghost">احفظ PDF</button>
+        <button id="b-ping" class="ghost">فحص الاتصال</button>
+        <button id="b-save" class="ghost">احفظ قالب</button>
+        <button id="b-open" class="ghost">افتح قالب</button>
+      </div>
+      <div id="status"></div>
+    </div>
+  </div>
+</div>
+<script src="js/CSInterface.js"></script>
+<script src="js/imposition.js"></script>
+<script src="js/preview.js"></script>
+<script src="js/panel.js"></script>
+</body>
+</html>
